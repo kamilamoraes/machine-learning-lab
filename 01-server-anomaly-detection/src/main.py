@@ -29,6 +29,27 @@ def main():
     print("\nDataset Shape:")
     print(df.shape)
 
+    plt.figure(figsize=(10, 6))
+
+    plt.subplot(3, 1, 1)
+    plt.plot(df["CPU"])
+    plt.title("CPU Usage")
+    plt.ylabel("Usage (%)")
+
+    plt.subplot(3, 1, 2)
+    plt.plot(df["Memory"])
+    plt.title("Memory Usage")
+    plt.ylabel("Usage (%)")
+
+    plt.subplot(3, 1, 3)
+    plt.plot(df["Network"])
+    plt.title("Network Usage")
+    plt.ylabel("Usage (MB/s)")
+    plt.xlabel("Observation")
+
+    plt.tight_layout()
+    plt.show()
+
 if __name__ == "__main__":
     main()
 
