@@ -18,6 +18,21 @@ def main():
 
     df = pd.DataFrame(data)
 
+    print("\nMissing Values:")
+    print(df.isnull().sum())
+
+    print("\nDuplicated Rows:")
+    print(df.duplicated().sum())
+
+    print("\nData Types:")
+    print(df.dtypes)
+
+    print("\nMaximum Values:")
+    print(df.max())
+
+    print("\nMinimum Values:")
+    print(df.min())
+
     print(df)
 
     print("\nDataset Information:")
