@@ -33,6 +33,30 @@ def main():
     print("\nMinimum Values:")
     print(df.min())
 
+    high_cpu = df[df["CPU"] > 80]
+
+    print("\nHigh CPU Usage:")
+    print(high_cpu)
+
+    high_memory = df[df["Memory"] > 80]
+
+    print("\nHigh Memory Usage:")
+    print(high_memory)
+
+    high_network = df[df["Network"] > 200]
+
+    print("\nHigh Network Usage:")
+    print(high_network)
+
+    multiple_anomalies = df[
+        (df["CPU"] > 80) &
+        (df["Memory"] > 80) &
+        (df["Network"] > 200)
+    ]
+
+    print("\nMultiple High Metrics:")
+    print(multiple_anomalies)
+
     print(df)
 
     print("\nDataset Information:")
