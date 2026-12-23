@@ -9,6 +9,9 @@ def generate_dataset():
     memory_usage = np.random.normal(60, 10, 1000)
     network_usage = np.random.normal(150, 30, 1000)
 
+    anomaly_labels = np.zeros(1000, dtype=int)
+    anomaly_labels[50:60] = 1
+
     cpu_usage[50:60] = np.random.uniform(85, 100, 10)
     memory_usage[50:60] = np.random.uniform(85, 100, 10)
     network_usage[50:60] = np.random.uniform(350, 500, 10)
@@ -16,7 +19,8 @@ def generate_dataset():
     data = {
         "CPU": cpu_usage,
         "Memory": memory_usage,
-        "Network": network_usage
+        "Network": network_usage,
+        "Known_Anomaly": anomaly_labels
     }
 
     df = pd.DataFrame(data)

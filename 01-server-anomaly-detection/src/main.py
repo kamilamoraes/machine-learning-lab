@@ -6,17 +6,13 @@ def main():
     print("Server Anomaly Detection")
     print("Project initialized successfully.")
 
-    cpu_usage = [35, 42, 38, 95, 40]
-    memory_usage = [60, 65, 63, 92, 62]
-    network_usage = [120, 135, 128, 450, 130]
+    df = pd.read_csv("01-server-anomaly-detection/data/server_metrics.csv")
 
-    data = {
-    "CPU": cpu_usage,
-    "Memory": memory_usage,
-    "Network": network_usage
-}
+    print("\nDataset Shape:")
+    print(df.shape)
 
-    df = pd.DataFrame(data)
+    print("\nFirst 5 Records:")
+    print(df.head())
 
     print("\nMissing Values:")
     print(df.isnull().sum())
