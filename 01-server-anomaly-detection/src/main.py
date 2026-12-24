@@ -2,11 +2,42 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
+from sklearn.ensemble import IsolationForest
+from sklearn.metrics import confusion_matrix
+from sklearn.metrics import classification_report
+
 def main():
     print("Server Anomaly Detection")
     print("Project initialized successfully.")
 
     df = pd.read_csv("01-server-anomaly-detection/data/server_metrics.csv")
+
+    features = df[["CPU", "Memory", "Network"]]
+
+    model = IsolationForest(
+        contamination=0.01,
+        random_state=42
+    )
+
+    model.fit(features)
+
+    predictions = model.predict(features)
+
+    df["Predicted_Anomaly"] = predictions
+
+    predicted_labels = (predictions == -1).astype(int)
+
+    cm = confusion_matrix(df["Known_Anomaly"], predicted_labels)
+
+    print("\nConfusion Matrix:")
+    print(cm)
+
+    print("\nClassification Report:")
+    print(classification_report(
+    df["Known_Anomaly"],
+    predicted_labels,
+    target_names=["Normal", "Anomaly"]
+    ))
 
     print("\nDataset Shape:")
     print(df.shape)
