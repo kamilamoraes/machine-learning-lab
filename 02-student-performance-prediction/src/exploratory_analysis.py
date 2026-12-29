@@ -28,6 +28,8 @@ def main():
     print("\nStatistical Summary:")
     print(df.describe())
 
+    print("\nCorrelation Matrix:")
+    print(df.corr())
 
 if __name__ == "__main__":
     main()
