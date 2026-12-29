@@ -43,5 +43,29 @@ def main():
     plt.tight_layout()
     plt.show()
 
+    plt.figure(figsize=(8, 5))
+    plt.scatter(df["study_hours"], df["final_grade"])
+    plt.title("Study Hours vs Final Grade")
+    plt.xlabel("Study Hours")
+    plt.ylabel("Final Grade")
+    plt.tight_layout()
+    plt.show()
+
+    plt.figure(figsize=(8, 5))
+    plt.scatter(df["previous_grade"], df["final_grade"])
+    plt.title("Previous Grade vs Final Grade")
+    plt.xlabel("Previous Grade")
+    plt.ylabel("Final Grade")
+    plt.tight_layout()
+    plt.show()
+
+    plt.figure(figsize=(8, 5))
+    plt.scatter(df["attendance"], df["final_grade"])
+    plt.title("Attendance vs Final Grade")
+    plt.xlabel("Attendance (%)")
+    plt.ylabel("Final Grade")
+    plt.tight_layout()
+    plt.show()
+
 if __name__ == "__main__":
     main()
