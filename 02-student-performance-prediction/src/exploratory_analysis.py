@@ -67,5 +67,14 @@ def main():
     plt.tight_layout()
     plt.show()
 
+    plt.figure(figsize=(8, 6))
+    plt.imshow(df.corr(), cmap="coolwarm", interpolation="nearest")
+    plt.colorbar(label="Correlation")
+    plt.xticks(range(len(df.columns)), df.columns, rotation=45)
+    plt.yticks(range(len(df.columns)), df.columns)
+    plt.title("Feature Correlation Heatmap")
+    plt.tight_layout()
+    plt.show()
+
 if __name__ == "__main__":
     main()
