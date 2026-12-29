@@ -1,4 +1,5 @@
 import pandas as pd
+import matplotlib.pyplot as plt
 
 
 def main():
@@ -30,6 +31,17 @@ def main():
 
     print("\nCorrelation Matrix:")
     print(df.corr())
+
+    plt.figure(figsize=(8, 5))
+
+    plt.hist(df["final_grade"], bins=10, edgecolor="black")
+
+    plt.title("Distribution of Final Grades")
+    plt.xlabel("Final Grade")
+    plt.ylabel("Number of Students")
+
+    plt.tight_layout()
+    plt.show()
 
 if __name__ == "__main__":
     main()
