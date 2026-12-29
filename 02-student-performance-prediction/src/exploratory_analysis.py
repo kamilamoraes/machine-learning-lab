@@ -25,6 +25,9 @@ def main():
     print("\nDuplicated Rows:")
     print(df.duplicated().sum())
 
+    print("\nStatistical Summary:")
+    print(df.describe())
+
 
 if __name__ == "__main__":
     main()
