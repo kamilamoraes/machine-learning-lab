@@ -89,3 +89,14 @@ if __name__ == "__main__":
 
     plt.tight_layout()
     plt.show()
+
+    residuals = y_test - predictions
+
+    plt.figure(figsize=(8, 5))
+    plt.scatter(predictions, residuals)
+    plt.axhline(y=0, linestyle="--")
+    plt.title("Residual Analysis")
+    plt.xlabel("Predicted Grades")
+    plt.ylabel("Residuals")
+    plt.tight_layout()
+    plt.show()
